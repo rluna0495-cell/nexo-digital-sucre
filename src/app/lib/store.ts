@@ -582,7 +582,7 @@ export function getVentaDate(venta: Venta): Date | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-export function saveVenta(ventaData: {
+export async function saveVenta(ventaData: {
   clienteId?: string;
   clienteNombre?: string;
   clienteNIT?: string;
@@ -594,7 +594,7 @@ export function saveVenta(ventaData: {
   vendedor?: string;
   deudaAnterior?: number;
   deudaActual?: number;
-}): Venta {
+}): Promise<Venta> {
   const db = getDatabase();
   const articulos = ventaData.articulos.map(item => {
     const producto = findProductForArticle(db.productos, item);
@@ -638,6 +638,6 @@ export function saveVenta(ventaData: {
   };
   db.ventas.unshift(nuevaVenta);
   saveDatabase(db);
-  syncVentaToSupabase(nuevaVenta);
+  await syncVentaToSupabase(nuevaVenta);
   return nuevaVenta;
 }

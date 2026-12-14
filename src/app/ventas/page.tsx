@@ -95,7 +95,7 @@ export default function VentasPage() {
   const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   const total = subtotal;
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (!user) {
       alert('Debes iniciar sesión para registrar una venta.');
       return;
@@ -133,7 +133,7 @@ export default function VentasPage() {
       }
     }
 
-    const nuevaVenta = saveVenta({
+    const nuevaVenta = await saveVenta({
       clienteId: cId,
       clienteNombre: cNombre,
       clienteNIT: cNit,
